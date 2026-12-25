@@ -24,6 +24,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decode binary assets
         run: |
+          # Files split for upload (name.b64.part00, .part01, ...) are joined back first.
+          for p in $(find . -name '*.b64.part00' -not -path './.git/*'); do
+            b="${p%.part00}"
+            cat "$b".part* > "$b"
+            rm -f "$b".part*
+          done
           find . -name '*.b64' -not -path './.git/*' | while read -r f; do
             base64 -d "$f" > "${f%.b64}"
             rm -f "$f"
