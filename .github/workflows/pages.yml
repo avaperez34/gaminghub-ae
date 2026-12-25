@@ -34,6 +34,10 @@ jobs:
             base64 -d "$f" > "${f%.b64}"
             rm -f "$f"
           done
+      - name: Speed pass (drop the 3D stack, inline CSS, compress images, subset fonts)
+        run: |
+          python3 -m pip install --quiet "pillow==11.3.0" "fonttools==4.59.0" brotli
+          python3 .github/speed.py .
       - name: Remove non-site files
         run: rm -rf .github
       - uses: actions/configure-pages@v5
