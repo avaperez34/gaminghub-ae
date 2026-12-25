@@ -1,0 +1,25 @@
+/* GamingHub.ae additions: language switch, independence note, cookie settings, Arabic (RTL). */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 14px;border:1px solid rgb(180 205 240/.45);color:#fff;text-decoration:none;font-size:.92rem;white-space:nowrap;flex:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.lang:hover{border-color:var(--cyan);color:var(--cyan)}
+.bar .lang{margin-inline-start:auto}
+.bar .burger{margin-inline-start:0}
+@media (min-width:1301px){.bar .lang{margin-inline-start:0}.bar>.btn{display:inline-flex}}
+.menu .lang{display:inline-flex;margin-block-start:22px;font:inherit!important;border-block-end:1px solid rgb(180 205 240/.45)!important;padding:6px 14px!important}
+.foot .indep{grid-column:1/-1;color:var(--soft);font-size:.9rem;max-width:110ch;border-block-start:1px solid var(--line);padding-block-start:22px}
+.foot .legal{grid-column:1/-1}
+.prefs .tick-note{margin-block:14px 22px;color:var(--soft)}
+.cookie a{color:inherit}
+.closing-band{padding-block-start:0}
+.prose h2{font-size:clamp(1.35rem,2vw,1.8rem);margin-block-start:18px}
+.prose code{font-size:.92em;direction:ltr;unicode-bidi:isolate}
+/* Arabic */
+@font-face{font-family:"Readex Pro";src:url(../fonts/readex-pro-arabic.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFC}
+[dir=rtl]{--display:"Readex Pro","Noto Kufi Arabic",Tahoma,sans-serif}
+[dir=rtl] body{line-height:1.8}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .steps button,[dir=rtl] .menu a:not(.btn){letter-spacing:0;font-stretch:100%;line-height:1.35}
+[dir=rtl] .hero .slot,[dir=rtl] .sides .slot{translate:50% 0}
+@media (max-width:960px){[dir=rtl] .sides .slot{translate:50% -50%}}
+[dir=rtl] .path li::after{inset-inline-start:52px;inset-inline-end:0}
+[dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select{text-align:start}
+[dir=rtl] input[type=email],[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
+[dir=rtl] .brand img:last-child{height:24px}
