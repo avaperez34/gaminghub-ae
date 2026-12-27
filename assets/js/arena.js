@@ -23,14 +23,7 @@
       stage.classList.toggle('is-paused', document.hidden));
   }
 
-  // Passport demo (client-side only; nothing is sent or stored).
-  $('#arena-activate')?.addEventListener('click', () => {
-    const t = $('#arena-tag').value.trim() || 'Player';
-    const c = $('#arena-city').value, g = $('#arena-game').value, l = $('#arena-lang').value;
-    $('#arena-out').textContent = ar
-      ? `✅ تم إنشاء جواز اللاعب الموثّق لـ ${t} (${c} · ${g} · ${l})\n🛰️ وكيل الكشّاف: وجد تصفيات مؤهلة لدبي وفريقين متوافقين.\n🎯 وكيل المدرب: خطة ١٤ يومًا + إحاطة بالميتا.\n🎬 وكيل المحتوى: قصّ أفضل مباراة ودبلجها إلى العربية والإنجليزية.\n🤝 مطابقة الرعاة: عرض واحد مُعلَّم كإعلان — الترتيب لا يُمسّ.\n🧳 وكيل المدير: قائمة رحلة دبي جاهزة من سجلات موثّقة.\n⚔️ الحلبة: وكيلك مؤهل لعرض الذكاء الاصطناعي هذا الأسبوع.`
-      : `✅ Verified Player Passport created for ${t} (${c} · ${g} · ${l})\n🛰️ Scout Agent: found a Dubai-bound qualifier + 2 compatible squads. Trial invite sent.\n🎯 Coach Agent: 14-day plan issued — drills, 3 scrims/week, meta briefing in ${l}.\n🎬 Creator Agent: clipped your best match, dubbed ${l} → Arabic + English.\n🤝 Sponsor Match: 1 labelled brand brief. (Sponsored — ranking untouched.)\n🧳 Manager Agent: Dubai trip checklist ready, from verified records.\n⚔️ Arena: your drafted agent is eligible for this week's sanctioned AI-vs-AI showcase.`;
-  });
+  // Passport builder lives in passport.js (demo, template logic).
 
   // Showcase match: 9 rounds, 450ms ticks, stops cleanly. No rAF loop.
   let timer = null;
@@ -43,13 +36,13 @@
       if (document.hidden) return;               // pause in background tabs
       r++; Math.random() < 0.55 ? a++ : b++;
       sa.textContent = a; sb.textContent = b;
-      note.textContent = ar ? `الجولة ${r} · سجل النزاهة: نظيف · منافسة ذكاء اصطناعي مُعلَّمة`
-                            : `Round ${r} · integrity log: clean · labelled AI competition`;
+      note.textContent = ar ? `الجولة ${r} · محاكاة تجريبية · منافسة ذكاء اصطناعي مُعلَّمة`
+                            : `Round ${r} · demo simulation · labelled AI competition`;
       if (r >= 9) {
         clearInterval(timer); timer = null;
         note.textContent = (ar ? 'النتيجة: ' : 'Final: ') +
           (a > b ? 'Scout-9' : 'Creator-X') + ` ${a}–${b}` +
-          (ar ? ' · سُجّلت في سجلات الوكلاء.' : ' · written to agent records.');
+          (ar ? ' · نتيجة محاكاة تجريبية، غير مسجلة في أي مكان.' : ' · simulated demo result, not recorded anywhere.');
       }
     }, reduced ? 60 : 450);
   });
