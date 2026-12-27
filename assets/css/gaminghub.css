@@ -64,3 +64,16 @@
 .tilt-motion{margin-block-start:10px}
 .is-paused .tilt-card{transition:none}
 @media (prefers-reduced-motion:reduce){.tilt-card{transition:none;transform:none!important}.tilt-glare{display:none}}
+
+/* Arena welcome hosts Noor + Arjun: inline SVG, head sway transform only. */
+.hosts{display:flex;gap:18px;flex-wrap:wrap;margin-block-start:30px}
+.host{margin:0;flex:1 1 240px;max-width:340px;border:1px solid rgb(180 205 240/.3);border-radius:18px;padding:18px;background:rgb(255 255 255/.05);text-align:center}
+.host svg{width:150px;max-width:60vw;height:auto}
+.host .head{transform-box:fill-box;transform-origin:50% 94%;animation:host-sway 2.8s ease-in-out infinite alternate;will-change:transform}
+.host.arjun .head{animation-delay:-1.4s}
+@keyframes host-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.host figcaption b{display:block;font-size:1.15rem;letter-spacing:.12em;color:#fff}
+.host.noor figcaption b{color:var(--gold)}.host.arjun figcaption b{color:#ffb020}
+.host figcaption span{display:block;color:#c3d0e2;font-size:.88rem;margin-block:2px 10px}
+.host .bubble{margin:0;background:#fff;color:#10233f;border-radius:14px;padding:10px 14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.host .head{animation:none}}
