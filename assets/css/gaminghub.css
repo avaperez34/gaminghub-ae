@@ -23,3 +23,44 @@
 [dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select{text-align:start}
 [dir=rtl] input[type=email],[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
 [dir=rtl] .brand img:last-child{height:24px}
+
+/* Agent Arena + lightweight animation (transform/opacity only, GPU-composited).
+   Budget: this block <6KB raw, no images/fonts/libraries. See APPLY.md. */
+.arena-hero{padding:calc(var(--bar) + 64px) var(--gut) 72px;background:var(--navy);color:#fff;overflow:hidden}
+.arena-hero .lead{color:#c3d0e2}.arena-hero h1 span{color:var(--cyan)}.arena-hero h1 em{color:var(--gold);font-style:normal}
+.arena-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:56px var(--gut);background:var(--navy);color:#fff}
+.arena-card{border:1px solid rgb(180 205 240/.28);border-radius:16px;padding:20px;background:rgb(255 255 255/.04)}
+.arena-card p{color:#c3d0e2}.arena-card .tag{color:var(--gold);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.arena-band{padding:56px var(--gut);background:#fff}
+.arena-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.arena-panel{border:1px solid var(--line);border-radius:16px;padding:22px}
+.arena-panel label{display:block;font-size:.85rem;color:var(--soft);margin-block:12px 4px}
+.arena-panel input,.arena-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.arena-out{white-space:pre-wrap;background:var(--navy);color:#e8eefc;border-radius:16px;padding:20px;min-height:170px;line-height:1.6;margin-block-start:20px}
+.arena-score{display:flex;gap:14px;align-items:center;font-size:1.1rem}.arena-score b{font-size:2.1rem}
+.arena-note{color:var(--soft);font-size:.9rem;margin-block-start:12px}
+/* Motion: reveal on scroll + gentle float/pulse. Transform & opacity ONLY. */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.is-in{opacity:1;transform:none}
+@keyframes arena-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes arena-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.arena-orb{width:14px;height:14px;border-radius:50%;background:var(--cyan);display:inline-block;animation:arena-float 3.2s ease-in-out infinite,arena-pulse 2.4s ease-in-out infinite}
+.arena-card{transition:transform .3s ease,opacity .3s ease}
+.arena-card:hover{transform:translateY(-4px)}
+.is-paused,.is-paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.arena-orb{animation:none}.arena-card{transition:none}.arena-card:hover{transform:none}}
+
+/* Lightweight CSS-3D tilt scene (replaces stripped Three.js stack).
+   Transform/opacity only; perspective on scene, preserve-3d layers,
+   glare via --gx/--gy custom props set by tilt3d.js. No assets. */
+.tilt-scene{perspective:900px;--gx:50%;--gy:50%}
+.tilt-card{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform;position:relative}
+.tilt-card img{display:block;width:100%;height:auto;border-radius:18px}
+.tilt-glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:.55;background:radial-gradient(420px circle at var(--gx) var(--gy),rgb(34 211 238/.28),transparent 60%)}
+.tilt-chip{position:absolute;transform:translateZ(46px);padding:6px 12px;border-radius:999px;background:rgb(2 16 42/.82);color:#fff;border:1px solid rgb(180 205 240/.45);font-size:.82rem;letter-spacing:.04em}
+.tilt-chip.c1{inset-block-start:14px;inset-inline-start:14px;color:var(--cyan)}
+.tilt-chip.c2{inset-block-end:14px;inset-inline-end:14px;color:var(--gold)}
+.tilt-chip.c3{inset-block-end:14px;inset-inline-start:14px}
+.tilt-motion{margin-block-start:10px}
+.is-paused .tilt-card{transition:none}
+@media (prefers-reduced-motion:reduce){.tilt-card{transition:none;transform:none!important}.tilt-glare{display:none}}
