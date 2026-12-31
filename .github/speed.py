@@ -35,12 +35,24 @@ extra = open("assets/css/gaminghub.css", encoding="utf-8").read()
 base = base.replace('font-weight:400 700;font-stretch:50% 125%;', 'font-weight:400 700;')
 CSS = minify_css(base + "\n" + extra)
 
+
+# Forms paused (spam, 2026-12-31): strip any Web3Forms form at deploy time so a
+# regenerated page can never reintroduce submissions or an access key.
+PAUSED_EN = '<div class="full" role="status"><strong>Forms paused.</strong> Submissions are temporarily closed to stop spam. This page does not collect or send your details.</div>'
+PAUSED_AR = '<div class="full" role="status"><strong>النماذج متوقفة مؤقتًا.</strong> الإرسال مغلق مؤقتًا لوقف الرسائل المزعجة. هذه الصفحة لا تجمع بياناتك ولا ترسلها.</div>'
+def strip_forms(h, ar):
+    return re.sub(r'<form\b[^>]*web3forms[^>]*>.*?</form>', PAUSED_AR if ar else PAUSED_EN, h, flags=re.S|re.I)
+
 pages = sorted(glob.glob("*.html") + glob.glob("ar/*.html"))
 for f in pages:
     h = open(f, encoding="utf-8").read()
+    ar = f.startswith("ar/")
+    stripped = strip_forms(h, ar)
+    if stripped != h:
+        h = stripped
+        open(f, "w", encoding="utf-8").write(h)
     if "<style>" in h and 'class="flat"' in h:
         continue
-    ar = f.startswith("ar/")
     root404 = f.endswith("404.html")
     p = "/" if root404 else ("../" if ar else "./")
     h = re.sub(r'<html lang="(\w+)" dir="(\w+)">', r'<html lang="\1" dir="\2" class="flat">', h, count=1)

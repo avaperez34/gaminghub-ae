@@ -1,7 +1,6 @@
-/* Partner brief builder — live client-side preview + copy.
-   Submit itself is handled by site.js (Web3Forms pattern). */
+/* Partner brief builder — local preview + copy only. Submissions paused (spam); nothing is sent. */
 (() => {
-  const form = document.querySelector('form[data-brief]');
+  const form = document.querySelector('[data-brief]');
   if (!form) return;
   const ar = document.documentElement.lang === 'ar';
   const preview = document.querySelector('#brief-preview');
@@ -11,7 +10,7 @@
     : { org:'Organisation', type:'Type', city:'City / country', objective:'Objective', audience:'Audience', deliverables:'Deliverables wished', timeline:'Timeline', message:'Message',
         head:'Partner brief — GamingHub.ae', foot:'Sponsored content is always labelled. Rankings are never for sale. No gambling or real-money gaming promotion.', copied:'Brief summary copied.' };
   const build = () => {
-    const d = new FormData(form);
+    const d = { get: (k) => form.querySelector('[name="'+k+'"]')?.value || '', getAll: (k) => [...form.querySelectorAll('[name="'+k+'"]:checked')].map(e=>e.value) };
     const lines = [labels.head];
     ['org','type','city','objective','audience','timeline','message'].forEach(k => {
       const v = (d.get(k) || '').toString().trim();
