@@ -26,9 +26,7 @@ EN root + `ar/` mirror: index, about, community, arena, partners, contact,
 privacy, terms, cookies, 404. Sitemap lists EN/AR with hreflang.
 
 ## Forms & analytics
-Join/contact forms post to Web3Forms (access key is public in HTML by
-design — **owner action: confirm domain restriction + inbox ownership in
-the Web3Forms dashboard**). Analytics is consent-gated and OFF by default:
+Form submissions are PAUSED (2026-12-31, spam): no Web3Forms form, access key, or submit handler is shipped; pages show a no-submit waitlist message. The brief builder is local-only (build + copy). Analytics is consent-gated and OFF by default:
 set `ANALYTICS.ga4Id` or `ANALYTICS.plausibleDomain` in
 `assets/js/site.js` (owner provides the ID; none is invented in code).
 Until then the cookie copy correctly states no analytics is loaded —
