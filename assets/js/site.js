@@ -24,9 +24,18 @@ const run = () => { if (read() !== 'all' || $('#analytics')) return;
   else if (ANALYTICS.ga4Id) { const s = Object.assign(document.createElement('script'), { id: 'analytics', src: 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS.ga4Id), defer: true }); document.head.append(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', ANALYTICS.ga4Id, { anonymize_ip: true }); } };
-if (!read()) cookie.hidden = false; run();
+/* Reserve the fixed cookie banner's height (gaminghub.css: --cookie-h +
+   html.cookie-open) so it never permanently covers hero CTAs or the footer;
+   content can always scroll clear. Removed once a choice is saved. */
+const syncCookieSpace = () => { const root = document.documentElement;
+  if (!cookie || cookie.hidden) { root.classList.remove('cookie-open'); root.style.removeProperty('--cookie-h'); return; }
+  root.style.setProperty('--cookie-h', cookie.offsetHeight + 20 + 'px'); root.classList.add('cookie-open'); };
+if (!read() && cookie) cookie.hidden = false;
+syncCookieSpace(); run();
+addEventListener('resize', syncCookieSpace, { passive: true });
+document.fonts?.ready.then(syncCookieSpace);
 document.addEventListener('click', (e) => {
 const b = e.target.closest('[data-cookie]'); if (!b) return; const a = b.dataset.cookie;
 if (a === 'manage') { prefs.showModal(); return; }
-save(a === 'accept' ? 'all' : 'essential'); cookie.hidden = true; if (prefs.open) prefs.close(); run();
+save(a === 'accept' ? 'all' : 'essential'); cookie.hidden = true; syncCookieSpace(); if (prefs.open) prefs.close(); run();
 });

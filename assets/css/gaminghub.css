@@ -127,3 +127,37 @@
 .preview{white-space:pre-wrap;background:#eef3fa;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.65;min-height:150px}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.galaxy .orbit{animation:none}}
+
+/* Overlap fix 2027-01-01 (Boby fail 2026-12-31).
+   Root cause: .slot img is absolutely positioned, so .tilt-card collapsed to
+   height 0 in the hero and the motion button sat on the Agent Arena pill.
+   Give the card the image aspect ratio, style the button as a real 44px pill
+   below the card, and reserve its row under the hero slot. Cookie banner:
+   compact on mobile and reserve its measured height (site.js sets
+   --cookie-h + html.cookie-open) so hero CTAs/slot/live text and the footer
+   can always scroll clear of the fixed banner. CSS/JS only, no content,
+   link, form or analytics change. This file is inlined by .github/speed.py
+   after site.css, so the fix survives the deploy generator. */
+.tilt-card{aspect-ratio:1360/880}
+.tilt-motion{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-block-start:10px;padding:8px 16px;border:1px solid rgb(180 205 240/.45);border-radius:999px;background:rgb(2 16 42/.82);color:#fff;font-size:.92rem;line-height:1.25;text-align:center}
+.tilt-motion[hidden]{display:none!important}
+.hero .slot{inset-block-end:calc(7svh + 54px)}
+html.cookie-open body{padding-block-end:var(--cookie-h,0px)}
+@media (max-width:960px){
+  .hero{min-height:max(880px,100svh)}
+  .hero .slot{inset-block-end:140px}
+  html.cookie-open .hero{min-height:calc(max(880px,100svh) + var(--cookie-h,0px))}
+  html.cookie-open .hero .slot{inset-block-end:calc(140px + var(--cookie-h,0px))}
+  html.cookie-open .live{inset-block-end:calc(16px + var(--cookie-h,0px))}
+  .cookie{inset-inline:10px;inset-block-end:10px;width:auto;padding:12px 14px;font-size:.85rem;line-height:1.4}
+  .cookie div{margin-block-start:8px;gap:6px 14px}
+  .cookie .btn{min-height:44px;padding:6px 16px}
+}
+@media (max-width:640px){
+  .hero{padding-block-start:calc(var(--bar) + 12px)}
+  .hero h1{font-size:2.35rem}
+  .hero .lead{margin-block-start:12px;font-size:1.05rem}
+  .hero .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-block-start:18px}
+  .hero .acts .btn{min-height:50px;padding:8px 12px;font-size:.95rem}
+  .hero .acts .btn:last-child{grid-column:1/-1}
+}
